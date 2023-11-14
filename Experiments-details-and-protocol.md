@@ -22,7 +22,7 @@ data @genouest :
 `kmc_tools dump 6_1_32.res AHX_ACXIOSF_6_1_32_all.txt`  
 
 ## BQF
-https://github.com/frankandreace/cqf_implementation/tree/dev  
+https://github.com/vicLeva/bqf  
 `cmake -B build`  
 `cd build && make`  
 `./bin/bqf build -q 31 -c 5 -k 32 -z 9 -i /scratch/vlevallois/data/AHX_ACXIOSF_6_1_23_all.txt -o /scratch/vlevallois/bqf_tmp`
@@ -33,7 +33,7 @@ https://github.com/frankandreace/cqf_implementation/tree/dev
   - 127s for 654.974.399 negative smer queries => 5.124.313 smer/s
 
 ## CQF 
-https://github.com/vicLeva/spatlab_cqf_modified
+https://github.com/vicLeva/spatlab_cqf_modified  
 `. /local/env/envconda.sh`  
 `conda create -p ~/my_env gcc cmake openssl`  
 `conda create -p ~/my_env gcc cmake openssl`  
@@ -48,5 +48,6 @@ https://github.com/vicLeva/spatlab_cqf_modified
   - 1.951.662.794 slots used (90%)
 
 ## cBF
+https://github.com/lrobidou/fimpera  
 `cd build && make && ./app/fimpera_index -k 32 -z 4 --canonical /scratch/vlevallois/data/AHX_ACXIOSF_6_1_32_all.txt out.out 65065438397`  
 (app/src/index.cpp)  
