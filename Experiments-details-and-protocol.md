@@ -9,13 +9,15 @@ data @genouest :
 ## File kmer count
 `source /local/env/envkmc-2.3.0.sh`  
   + count for indexing  
+
 `kmc -k23 -m24 -ci1 -v AHX_ACXIOSF_6_1_C2FGHACXX.IND4_clean.fastq /scratch/vlevallois/data/6_1_23.res /scratch/vlevallois/kmc_working/`  
 `kmc_tools dump 6_1_23.res AHX_ACXIOSF_6_1_23_all.txt`  
   - 1.607.526.303 unique 23-mers
   - AHX_ACXIOSF_6_1_C2FGHACXX.IND4_clean.fastq *7.7GB*
   - AHX_ACXIOSF_6_1_23_all.txt *39GB*
 
-  + count for verifying  
+  + count for verifying 
+ 
 `kmc -k32 -m24 -ci1 -v AHX_ACXIOSF_6_1_C2FGHACXX.IND4_clean.fastq /scratch/vlevallois/data/6_1_32.res /scratch/vlevallois/kmc_working/`  
 `kmc_tools dump 6_1_32.res AHX_ACXIOSF_6_1_32_all.txt`  
 
