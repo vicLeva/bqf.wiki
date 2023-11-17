@@ -1,6 +1,10 @@
 ## Retrieve data
-data @genouest : 
-/groups/genscale/NGSdatasets/metagenomics/TARA/tara_set3/QQSS/11SUR1QQSS11/AHX_ACXIOSF_6_1_C2FGHACXX.IND4_clean.fastq.gz
+data @genouest :  
+/groups/genscale/NGSdatasets/metagenomics/TARA/tara_set3/QQSS/11SUR1QQSS11/AHX_ACXIOSF_6_1_C2FGHACXX.IND4_clean.fastq.gz  
+Also available here :  
+ftp://ftp.sra.ebi.ac.uk/vol1/run/ERR172/ERR1726642/AHX_ACXIOSF_6_1_C2FGHACXX.IND4_clean.fastq.gz  
+accessible with this link : https://www.ebi.ac.uk/ena/browser/view/SAMEA2656955?show=reads
+
 
 `srun --mem 64G -c 4 -p genscale --pty bash`  
 `source /local/env/envcmake-3.21.3.sh`  
