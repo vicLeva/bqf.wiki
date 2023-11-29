@@ -1,8 +1,8 @@
 ## Retrieve data
 data @genouest :  
-/groups/genscale/NGSdatasets/metagenomics/TARA/tara_set3/QQSS/11SUR1QQSS11/AHX_ACXIOSF_6_1_C2FGHACXX.IND4_clean.fastq.gz  
-Also available here :  
-ftp://ftp.sra.ebi.ac.uk/vol1/run/ERR172/ERR1726642/AHX_ACXIOSF_6_1_C2FGHACXX.IND4_clean.fastq.gz  
+-> /groups/genscale/NGSdatasets/metagenomics/TARA/tara_set3/QQSS/11SUR1QQSS11/AHX_ACXIOSF_6_1_C2FGHACXX.IND4_clean.fastq.gz  
+Also available here (direct download) :  
+-> ftp://ftp.sra.ebi.ac.uk/vol1/run/ERR172/ERR1726642/AHX_ACXIOSF_6_1_C2FGHACXX.IND4_clean.fastq.gz  
 accessible with this link : https://www.ebi.ac.uk/ena/browser/view/SAMEA2656955?show=reads
 
 
@@ -55,3 +55,8 @@ https://github.com/vicLeva/spatlab_cqf_modified
 https://github.com/lrobidou/fimpera  
 `cd build && make && ./app/fimpera_index -k 32 -z 4 --canonical /scratch/vlevallois/data/AHX_ACXIOSF_6_1_32_all.txt out.out 65065438397`  
 (app/src/index.cpp)  
+
+
+## Specs
+
+Computations were performed on the GenOuest platform on a node with 2 × 10-cores Xeon E5-2660 v3 2.20 GHz with 64 GB of memory
