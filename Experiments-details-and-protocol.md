@@ -5,6 +5,10 @@ Also available here (direct download) :
 -> ftp://ftp.sra.ebi.ac.uk/vol1/run/ERR172/ERR1726642/AHX_ACXIOSF_6_1_C2FGHACXX.IND4_clean.fastq.gz  
 accessible with this link : https://www.ebi.ac.uk/ena/browser/view/SAMEA2656955?show=reads
 
+Queries are done on fasta file, 1 query sequence / line :  
+ + positive queries : original reads used for building the index.
+ + negative queries : randomly generated reads of size [80,120].  
+
 
 `srun --mem 64G -c 4 -p genscale --pty bash`  
 `source /local/env/envcmake-3.21.3.sh`  
@@ -32,7 +36,7 @@ https://github.com/vicLeva/bqf
 `./bin/bqf build -q 31 -c 5 -k 32 -z 9 -i /scratch/vlevallois/data/AHX_ACXIOSF_6_1_23_all.txt -o /scratch/vlevallois/bqf_tmp`
   - 1385s (~23min)
   
-`./bin/bqf query -b /scratch/vlevallois/bqf_tmp -i ~/data/queries.fasta`
+`./bin/bqf query -b /scratch/vlevallois/bqf_tmp -i ~/data/queries.fasta -o results.out`
   - 190s for 772.322.833 positive smer queries => 4.064.857 smer/s
   - 127s for 654.974.399 negative smer queries => 5.124.313 smer/s
 
