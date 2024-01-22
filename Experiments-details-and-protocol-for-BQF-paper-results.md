@@ -11,14 +11,14 @@ All figures and experiments were done / computed on the Genouest Cluster on a no
 All datasets come from [Tara Oceans project](https://fondationtaraocean.org/en/home/).
 
 -  station `11SUR1QQSS11` : https://www.ebi.ac.uk/ena/browser/view/SAMEA2656955?show=reads 
-     * **dataset B**
+     * **dataset A**
      * Download link : [ftp://ftp.sra.ebi.ac.uk/vol1/run/ERR172/ERR1726642/AHX_ACXIOSF_6_1_C2FGHACXX.IND4_clean.fastq.gz](ftp://ftp.sra.ebi.ac.uk/vol1/run/ERR172/ERR1726642/AHX_ACXIOSF_6_1_C2FGHACXX.IND4_clean.fastq.gz)
      * fastq 7.7GB (34.600.268 reads)
      * 257.016.830 32-mers
      * 346.639.777 19-mers (3526s to query 1B 32mers, 16 FPs)
 
   - station `70SUR1QQSS11` : https://www.ebi.ac.uk/ena/browser/view/SAMEA2656971?show=reads
-    * **dataset A**
+    * **dataset B**
     *  Download link :  [ftp://ftp.sra.ebi.ac.uk/vol1/run/ERR172/ERR1726899/AHX_AMHIOSF_3_1_C7T36ACXX.IND9_clean.fastq.gz](ftp://ftp.sra.ebi.ac.uk/vol1/run/ERR172/ERR1726899/AHX_AMHIOSF_3_1_C7T36ACXX.IND9_clean.fastq.gz)
     * fastq 17GB (77.058.559 reads)
     * 502.848.648 32-mers
