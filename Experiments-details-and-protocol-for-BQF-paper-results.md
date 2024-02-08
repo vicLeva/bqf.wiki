@@ -8,28 +8,31 @@ All figures and experiments were done / computed on the Genouest Cluster on a no
 + BQF release x.x.x
 
 ## Datasets
-All datasets come from [Tara Oceans project](https://fondationtaraocean.org/en/home/).
+Datasets from [Tara Oceans project](https://fondationtaraocean.org/en/home/) :
 
 -  station `11SUR1QQSS11` : https://www.ebi.ac.uk/ena/browser/view/SAMEA2656955?show=reads 
-     * **dataset A**
+     * *sea-water34M*
      * Download link : [ftp://ftp.sra.ebi.ac.uk/vol1/run/ERR172/ERR1726642/AHX_ACXIOSF_6_1_C2FGHACXX.IND4_clean.fastq.gz](ftp://ftp.sra.ebi.ac.uk/vol1/run/ERR172/ERR1726642/AHX_ACXIOSF_6_1_C2FGHACXX.IND4_clean.fastq.gz)
-     * fastq 7.7GB (34.600.268 reads)
-     * 257.016.830 32-mers
-     * 346.639.777 19-mers (3526s to query 1B 32mers, 16 FPs)
+     * fastq 7.7GB (34,600,268 reads)
+     * 257,016,830 32-mers
+     * 346,639,777 19-mers (3526s to query 1B 32mers, 16 FPs)
 
-  - station `70SUR1QQSS11` : https://www.ebi.ac.uk/ena/browser/view/SAMEA2656971?show=reads
-    * **dataset B**
-    *  Download link :  [ftp://ftp.sra.ebi.ac.uk/vol1/run/ERR172/ERR1726899/AHX_AMHIOSF_3_1_C7T36ACXX.IND9_clean.fastq.gz](ftp://ftp.sra.ebi.ac.uk/vol1/run/ERR172/ERR1726899/AHX_AMHIOSF_3_1_C7T36ACXX.IND9_clean.fastq.gz)
-    * fastq 17GB (77.058.559 reads)
-    * 502.848.648 32-mers
-    * 858.639.651 19-mers
-
-  - station `84SUR0QQSS11` : https://www.ebi.ac.uk/ena/browser/view/SAMEA2657033?show=reads
-    * **dataset C** 
+- station `84SUR0QQSS11` : https://www.ebi.ac.uk/ena/browser/view/SAMEA2657033?show=reads
+    * *sea-water143M* 
     * Download link : [ftp://ftp.sra.ebi.ac.uk/vol1/run/ERR599/ERR599283/AHX_ATRIOSF_7_1_C0URMACXX.IND4_clean.fastq.gz](ftp://ftp.sra.ebi.ac.uk/vol1/run/ERR599/ERR599283/AHX_ATRIOSF_7_1_C0URMACXX.IND4_clean.fastq.gz)
-    * fastq 33GB (143.308.025 reads)
-    * 1.203.485.900 32-mers
-    * 1.492.454.690 19-mers
+    * fastq 33GB (143,308,025 reads)
+    * 1,203,485,900 32-mers
+    * 1,492,454,690 19-mers
+
+Datasets from [Holopig project](https://holoflux.hub.inrae.fr/thematiques/animal/projet-exploratoire-holopig-2020-2021) ([see also](https://faseb.onlinelibrary.wiley.com/doi/full/10.1096/fj.202301182R)):
+
+- pig microbiota Pacbio sequencing data 
+    * *gut* 
+    * Download link : [https://ng6.toulouse.inra.fr/fileadmin/data_seqoccin/analyze/af80b3c73/m64122_220509_072836.hifi_reads.fastq.gz](https://ng6.toulouse.inra.fr/fileadmin/data_seqoccin/analyze/af80b3c73/m64122_220509_072836.hifi_reads.fastq.gz)
+    * fastq 42GB (12,990,880 reads)
+    * 475,347,784 32-mers
+    * 420,574,931 19-mers
+
 
 ## Protocols
 
@@ -48,18 +51,18 @@ rm XX.res.kmc_*
 Data to query :
 + Positive Queries : the first 30M reads of the raw dataset which are then cleaned up (reads < 32nts removed, non nucleotidic character), ~50.000 reads removed for each file
 ``` bash 
-awk 'NR%4==2 && NR<=120000000' XX.fastq > XX.fasta
+awk 'NR%4==2 && NR<=120000000 {print ">Seq"++i"\n"$0}' XX.fastq > XX.fasta
 ```
-+ Negative Queries : 100M random reads generated through a python script, every one being between 80 and 120 nucleotides long. We are aware some randomly generated reads might contain indexed 19-mers or 32-mers but we consider the probability negligible and so the number of positive queries negligible aswell.
++ Negative Queries : 100M random reads generated through a python script, every one being between 80 and 120 nucleotides long. As there can be false positive only with z>0, all negative queries have been done once with z=0 to check that no randomly generated sequence is originally present in the indexed dataset.
 
 #### BQF
 https://github.com/vicLeva/bqf
 
-For dataset A
+For dataset XX
 + Building index
 
 ``` bash 
-bqf/build/bin/bqf build -q 30 -c 5 -k 32 -z 13 -i A_counted -o bqf_A
+bqf/build/bin/bqf build -q 30 -c 5 -k 32 -z 13 -i XX_counted -o bqf_XX
 ```
 
 + Query index, has been done in a `.cpp` file using the BQF library
@@ -69,16 +72,19 @@ bqf/build/bin/bqf build -q 30 -c 5 -k 32 -z 13 -i A_counted -o bqf_A
 #include <chrono>
 
 void experimentA(){
-	Bqf_ec bqf = Bqf_ec::load_from_disk("bqf_A");
+	Bqf_ec bqf = Bqf_ec::load_from_disk("bqf_XX");
 	
 	auto ttot = std::chrono::high_resolution_clock::now(); //timer pos queries
 	
-	std::ifstream infile("A.fasta");
-	std::string read;
+	std::ifstream infile("XX_reads.fasta");
+	std::string seq;
 	
-	while (infile >> read) {
-		bqf.query(read);
-	}
+	while (!infile.eof()) {
+        std::getline(is, seq);  // skip first header line
+        std::getline(is, seq);
+
+        bqf.query(seq)
+    }
 	
 	std::cout << to_string( std::chrono::duration<double, std::milli>( std::chrono::high_resolution_clock::now() - ttot ).count()) << " ms for pos queries\n";
 	
@@ -86,9 +92,12 @@ void experimentA(){
 	
 	std::ifstream infile2("neg_reads.fasta");
 	
-	while (infile2 >> read) {
-		bqf.query(read);
-	}
+	while (!infile2.eof()) {
+        std::getline(is, seq);  // skip first header line
+        std::getline(is, seq);
+
+        bqf.query(seq)
+    }
 	
 	std::cout << to_string( std::chrono::duration<double, std::milli>( std::chrono::high_resolution_clock::now() - ttot ).count()) << " ms for neg queries\n";
 }
@@ -109,6 +118,7 @@ Which calls functions from the https://github.com/splatlab/cqf project as it is 
 
 The same idea applies here, a `cpp` script calls functions from https://github.com/lrobidou/fimpera 's implementation of a counting bloom filter.
 
+TODO : Bifrost & Sshash
 
 ### FP rate evolution figure
 
@@ -167,7 +177,7 @@ for z in {0..22}; do #0..22
 done
 ```
 
-and `build/bin/quicktests`  for each z:
+and `.cpp` script for each z:
 
 ```cpp
   Bqf_ec bqf = Bqf_ec::load_from_disk("/scratch/vlevallois/bqf_tmp");
@@ -183,5 +193,4 @@ and `build/bin/quicktests`  for each z:
   }
   
   std::cout << "nb FP over 1billion neg queries : " << nb_fp << "\n";
-}
 ```
