@@ -1,3 +1,5 @@
+slides available [here](https://vicleva.github.io/assets/slides/presentation_seqbim_2023.pdf)
+
 ## Retrieve data
 data @genouest :  
 -> /groups/genscale/NGSdatasets/metagenomics/TARA/tara_set3/QQSS/11SUR1QQSS11/AHX_ACXIOSF_6_1_C2FGHACXX.IND4_clean.fastq.gz  
