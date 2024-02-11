@@ -5,7 +5,7 @@ All figures and experiments were done / computed on the Genouest Cluster on a no
 + KMC 2.3.0
 + cmake 3.21.3
 + gcc 11.2.0
-+ BQF release x.x.x
++ BQF 1.0.0
 
 ## Datasets
 Datasets from [Tara Oceans project](https://fondationtaraocean.org/en/home/) :
