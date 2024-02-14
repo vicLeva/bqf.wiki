@@ -110,15 +110,20 @@ int main(int argc, char** argv) {
 
 #### CQF
 
-Experiments with original CQF have been made by executing this file https://github.com/vicLeva/spatlab_cqf_modified/blob/master/src/test.c. 
+experiments available on this repo : [https://github.com/vicLeva/spatlab_cqf_modified](https://github.com/vicLeva/spatlab_cqf_modified)
 
-Which calls functions from the https://github.com/splatlab/cqf project as it is on a forked repository
+#### Bifrost 
+
+experiments available on this repo : [https://github.com/vicLeva/bifrost_modified](https://github.com/vicLeva/bifrost_modified)
+
+#### SSHash 
+
+experiments available on this repo : [https://github.com/vicLeva/sshash_modified](https://github.com/vicLeva/sshash_modified)
 
 #### CBF 
 
-The same idea applies here, a `cpp` script calls functions from https://github.com/lrobidou/fimpera 's implementation of a counting bloom filter.
+experiments available on this repo : [https://github.com/vicLeva/cbf_fimpera_modified](https://github.com/vicLeva/cbf_fimpera_modified)
 
-TODO : Bifrost & Sshash
 
 ### FP rate evolution figure
 
