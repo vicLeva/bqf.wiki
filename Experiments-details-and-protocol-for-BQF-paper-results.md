@@ -124,6 +124,9 @@ experiments available on this repo : [https://github.com/vicLeva/sshash_modified
 
 experiments available on this repo : [https://github.com/vicLeva/cbf_fimpera_modified](https://github.com/vicLeva/cbf_fimpera_modified)
 
+#### Hashtable
+
+experiments available on this repo : [https://github.com/vicLeva/hashtable_for_bqf](https://github.com/vicLeva/hashtable_for_bqf)
 
 ### FP rate evolution figure
 
